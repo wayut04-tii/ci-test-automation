@@ -27,7 +27,6 @@ ${PERF_DATA_DIR}          ../../../Performance_test_results/
 ${PLOT_DIR}               ./
 ${REL_PLOT_DIR}           ./
 
-
 *** Keywords ***
 
 Set Variables
@@ -68,13 +67,14 @@ Set Variables
     Set Global Variable  ${ADMIN_VM}           admin-vm
     Set Global Variable  ${AUDIO_VM}           audio-vm
     Set Global Variable  ${BUSINESS_VM}        business-vm
-    Set Global Variable  ${CHROME_VM}          chrome-vm
+    Set Global Variable  ${CHROME_VM}          gui-vm
     Set Global Variable  ${COMMS_VM}           comms-vm
     Set Global Variable  ${DOCKER_VM}          docker-vm
     Set Global Variable  ${FLATPAK_VM}         flatpak-vm
     Set Global Variable  ${GUI_VM}             gui-vm
     Set Global Variable  ${ZATHURA_VM}         zathura-vm
     Set Global Variable  ${PERF_LOW_LIMIT}     1
+    Set Global Variable  ${NET-VM_GHAF_SSH}    None
 
     # Ghaf firewall rules allow max 60 pings per minute
     Set Global Variable  ${PING_SPACING}   1
@@ -112,16 +112,16 @@ Set Variables
     ${result} 	Run Process    sh    -c    cat /etc/secrets/testuser       shell=true
     IF  $result.stdout != '${EMPTY}'
         Set Global Variable        ${USER_LOGIN}         ${result.stdout}
-    END
-    IF  $USER_LOGIN=='${EMPTY}'
-            Set Global Variable        ${USER_LOGIN}         testuser
+    ELSE
+        #Set Global Variable        ${USER_LOGIN}         testuser
+        Set Global Variable        ${USER_LOGIN}         john
     END
     ${result} 	Run Process    sh    -c    cat /etc/secrets/testpw         shell=true
     IF  $result.stdout != '${EMPTY}'
         Set Global Variable        ${USER_PASSWORD}      ${result.stdout}
-    END
-    IF  $USER_PASSWORD=='${EMPTY}'
-        Set Global Variable        ${USER_PASSWORD}      testpw
+    ELSE
+        #Set Global Variable        ${USER_PASSWORD}      testpw
+        Set Global Variable        ${USER_PASSWORD}      ghaf
     END
 
     Set Log Level       INFO

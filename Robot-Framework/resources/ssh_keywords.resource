@@ -15,7 +15,7 @@ Resource            ../resources/serial_keywords.resource
 *** Variables ***
 
 ${NETVM_NAME}       ${EMPTY}
-${NETVM_SYNTAX}     ghaf-[0-9]{10}
+${NETVM_SYNTAX}     (ghaf-[0-9]{10}|net-vm)
 
 
 *** Keywords ***
@@ -260,6 +260,7 @@ Switch to vm
     END
     IF  '${hostname}' == '${NET_VM}'
         ${connection_index}   Open connection and login   connection_point=${DEVICE_IP_ADDRESS}   username=${LOGIN}   password=${PASSWORD}   target_output=${NET_VM}   timeout=${timeout}
+        Set Global Variable   ${NET-VM_GHAF_SSH}    ${connection_index}
     ELSE
         ${connection_index}   Connect to VM    ${hostname}   ${user}   ${pw}   ${timeout}
     END
