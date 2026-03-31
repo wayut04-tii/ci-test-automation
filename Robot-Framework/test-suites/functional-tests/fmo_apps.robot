@@ -15,12 +15,12 @@ Test Teardown       Kill App in VM   ${TEST_APP-VM}   ${TEST_PROCESS_NAME}
 Start Display Settings on FMO
     [Documentation]   Start Display Settings and verify process started
     [Tags]            display_settings
-    Start application in VM   'Display Settings'   ${GUI_VM}   wdisplays
+    Start application in VM   "Display Settings"   ${GUI_VM}   wdisplays
 
 Start Firefox GPU on FMO
     [Documentation]   Start Firefox GPU and verify process started
     [Tags]            firefox_gpu
-    Start application in VM   'Firefox GPU'   ${GUI_VM}   firefox
+    Start application in VM   "Firefox GPU"   ${GUI_VM}   firefox
 
 Start FMO Onboarding Agent
     [Documentation]   Start FMO Onboarding Agent and verify process started
@@ -35,4 +35,4 @@ Start FMO Offboarding
 Start Google Chrome GPU on FMO
     [Documentation]   Start Google Chrome GPU and verify process started
     [Tags]            chrome_gpu
-    Start application in VM   'Google Chrome GPU'   ${GUI_VM}   chrome
+    Start application in VM   "Google Chrome GPU"   ${GUI_VM}   chrome
