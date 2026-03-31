@@ -1,2 +1,18 @@
 result
 __pycache__
+.venv/
+venv/
+*.pyc
+*.pyo
+
+# Robot Framework test outputs
+log.html
+output.xml
+report.html
+outputs/
+
+# Test artifacts
+*.png
+jrnl.txt
+gui-vm-user.txt
+
