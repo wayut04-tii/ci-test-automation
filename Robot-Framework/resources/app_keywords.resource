@@ -96,10 +96,10 @@ Kill App Process And Save Logs
     [Arguments]        ${app_start_vm}   ${user}   ${log_file}  ${process_name}  ${app_running_vm}  ${status}=${TEST_STATUS}
     IF   '${app_running_vm}' == '${GUI_VM}'
         Switch to vm   ${GUI_VM}  user=${USER_LOGIN}
-        Kill process by name    ${process_name}   sudo=False
+        Kill process by name    ${process_name}   sudo=False   require_exists=False
     ELSE
         Switch to vm            ${app_running_vm}
-        Kill process by name    ${process_name}
+        Kill process by name    ${process_name}   require_exists=False
     END
     Log and remove app output   ${log_file}  ${app_start_vm}   user=${user}
     IF  '${status}'=='FAIL'   Log app vm journalctl  ${app_running_vm}

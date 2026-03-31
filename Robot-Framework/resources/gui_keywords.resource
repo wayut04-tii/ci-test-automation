@@ -144,6 +144,7 @@ Locate on screen
             Sleep   0.5
         END
     END
+    ${expected_result}=    Set Variable If    ${fail_expected}    FAIL    PASS
     IF  ${debug_screenshot} and ($locate_status != $expected_result)
         Log    Image recognition status ${locate_status} but expected_result=${expected_result}    console=True
         Timestamp last screenshot
@@ -321,10 +322,10 @@ Run ydotool command
     IF   $sudo == "True"
         Switch to vm    ${GUI_VM}
         Log To Console   Running ydotool command with ghaf user
-        Run Command   ydotool ${command}  sudo=True
+        Run Command   YDOTOOL_SOCKET=${YDOTOOL_SOCKET} /run/current-system/sw/bin/ydotool ${command}  sudo=True
         Switch to vm    ${GUI_VM}  user=${USER_LOGIN}
     ELSE
-        Run Command    YDOTOOL_SOCKET=${YDOTOOL_SOCKET} ydotool ${command}
+        Run Command    YDOTOOL_SOCKET=${YDOTOOL_SOCKET} /run/current-system/sw/bin/ydotool ${command}
     END
     Sleep   0.2
 

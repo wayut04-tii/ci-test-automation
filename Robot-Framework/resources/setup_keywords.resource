@@ -26,10 +26,8 @@ Prepare Test Environment
     Log versions and device unique data
     IF  ${IS_LAPTOP}
         #Create test user
-        IF  ${login}
-            Save gui icons and icon path
-            Login to laptop   ${enable_dnd}
-        END
+        Save gui icons and icon path
+        Login to laptop   ${enable_dnd}
     END
 
 Clean Up Test Environment
@@ -90,7 +88,7 @@ Stop ydotoold
     [Setup]           Switch to vm    ${GUI_VM}
     ${ydotoold_state}=    Run Command    sh -c 'ps aux | grep ydotoold | grep -v grep'  rc_match=skip
     IF  $ydotoold_state == '${EMPTY}'
-        Confirmed that ydotoold is not running
+        Log To Console    Confirmed that ydotoold is not running
     ELSE
         Log To Console    Stopping ydotool daemon
         Run Command       systemctl stop ydotoold-persistent.service    sudo=True
@@ -118,15 +116,15 @@ Save gui icons and icon path
     Get icon                ${COSMIC_APPS_ICONS}             com.system76.CosmicAppLibrary.svg  crop=0  background=black  output_filename=launcher.png
 
     Get icon                ${COSM_ACTIONS_ICONS}           window-close-symbolic.svg  crop=0  background=white  output_filename=window-close.png
-    Negate app icon         ${GUI_TEMP_DIR}/window-close.png  ${GUI_TEMP_DIR}/window-close-neg.png
+    Negate app icon         ${ICONS_DIR}/window-close.png  ${ICONS_DIR}/window-close-neg.png
     
     Get icon                ${COSM_ACTIONS_ICONS}           system-search-symbolic.svg  crop=0  background=white  output_filename=search.png
-    Negate app icon         ${GUI_TEMP_DIR}/search.png  ${GUI_TEMP_DIR}/search-neg.png
+    Negate app icon         ${ICONS_DIR}/search.png  ${ICONS_DIR}/search-neg.png
     
     Get icon                ${PAPIRUS_ICONS}                  system-shutdown.svg  crop=0  background=black  output_filename=power.png
     
     Get icon                ${COSM_ACTIONS_ICONS}           system-lock-screen-symbolic.svg  background=black  output_filename=lock.png
-    OperatingSystem.Copy File    ../test-files/ghaf-close.png    ${GUI_TEMP_DIR}/
+    OperatingSystem.Copy File    ../test-files/ghaf-close.png    ${ICONS_DIR}/
 
 Login to laptop
     [Documentation]   Log in to the laptop
