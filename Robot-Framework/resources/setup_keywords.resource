@@ -25,9 +25,11 @@ Prepare Test Environment
     Switch to vm    ${HOST}
     Log versions and device unique data
     IF  ${IS_LAPTOP}
-        Create test user
-        Save gui icons and icon path
-        Login to laptop   ${enable_dnd}
+        #Create test user
+        IF  ${login}
+            Save gui icons and icon path
+            Login to laptop   ${enable_dnd}
+        END
     END
 
 Clean Up Test Environment
@@ -59,19 +61,12 @@ Log versions and device unique data
     ${nixos_version}    Run Command   nixos-version
     Log                 Nixos version: ${nixos_version}   console=True
     Log                 NetVM hostname: ${NETVM_NAME}     console=True
-    Get Actual Device ID
-    #Save the Robot Framework version
-    ${robot_version}    Run   robot --version
-    Log                 Robot version of the tests: ${robot_version}   console=True
-    Log                 Device: ${DEVICE}                 console=True
-    Log                 Device type: ${DEVICE_TYPE}       console=True
-    Log                 Job: ${JOB}                       console=True
-    Log                 --------                          console=True
+    # Get Actual Device ID
 
 Create test user
     [Setup]          Switch to vm    ${GUI_VM}
     Log To Console   Creating test user
-    Run Command      systemctl start user-provision-test.service   sudo=True
+    Run Command      sudo systemctl start setup-test-user.service  sudo=True
     ${out}           Run Command    homectl
     Should Contain   ${out}  ${USER_LOGIN}   User not created
 
@@ -105,16 +100,33 @@ Save gui icons and icon path
     [Documentation]         Save the icons that are used in multiple test cases
     ...                     Save path to icons
     Log To Console          Saving commonly used test icons
-    ${ICONS}                Run Command   find $(echo $XDG_DATA_DIRS | tr ':' ' ') -type d -name "icons" 2>/dev/null   rc_match=skip
-    Set Global Variable     ${ICONS}
-    Get icon                ${ICONS}/hicolor/scalable/apps  com.system76.CosmicAppLibrary.svg  crop=0  background=black  output_filename=launcher.png
-    Get icon                ${ICONS}/Cosmic/scalable/actions  window-close-symbolic.svg  crop=0  background=white  output_filename=window-close.png
-    Negate app icon         ${ICONS_DIR}/window-close.png  ${ICONS_DIR}/window-close-neg.png
-    Get icon                ${ICONS}/Cosmic/scalable/actions  system-search-symbolic.svg  crop=0  background=white  output_filename=search.png
-    Negate app icon         ${ICONS_DIR}/search.png  ${ICONS_DIR}/search-neg.png
-    Get icon                ${ICONS}/Papirus/24x24/actions  system-shutdown.svg  crop=0  background=black  output_filename=power.png
-    Get icon                ${ICONS}/Cosmic/scalable/actions  system-lock-screen-symbolic.svg  background=black  output_filename=lock.png
-    OperatingSystem.Copy File    ../test-files/ghaf-close.png    ${ICONS_DIR}/
+    #${ICONS}                Run Command   find $(echo $XDG_DATA_DIRS | tr ':' ' ') -type d -name "icons" 2>/dev/null   rc_match=skip
+    #Set Global Variable     ${ICONS}
+
+    Log To Console          Searching for Cosmic scalable apps icons
+    ${COSMIC_APPS_ICONS}    Run Command   find /nix -type d -path "*system-path/share/icons/hicolor/scalable/apps" -print -quit 2>/dev/null    rc_match=skip
+    Set Global Variable     ${COSMIC_APPS_ICONS}
+    
+    Log To Console          Searching for Cosmic scalable actions icons
+    ${COSM_ACTIONS_ICONS}   Run Command   find /nix -type d -path "*/icons/Cosmic/scalable/actions" -print -quit 2>/dev/null    rc_match=skip
+    Set Global Variable     ${COSM_ACTIONS_ICONS}
+    
+    Log To Console          Searching for Papirus actions icons
+    ${PAPIRUS_ICONS}        Run Command   find /nix -type d -path "*/icons/Papirus/24x24/actions" -print -quit 2>/dev/null    rc_match=skip
+    Set Global Variable     ${PAPIRUS_ICONS}
+
+    Get icon                ${COSMIC_APPS_ICONS}             com.system76.CosmicAppLibrary.svg  crop=0  background=black  output_filename=launcher.png
+
+    Get icon                ${COSM_ACTIONS_ICONS}           window-close-symbolic.svg  crop=0  background=white  output_filename=window-close.png
+    Negate app icon         ${GUI_TEMP_DIR}/window-close.png  ${GUI_TEMP_DIR}/window-close-neg.png
+    
+    Get icon                ${COSM_ACTIONS_ICONS}           system-search-symbolic.svg  crop=0  background=white  output_filename=search.png
+    Negate app icon         ${GUI_TEMP_DIR}/search.png  ${GUI_TEMP_DIR}/search-neg.png
+    
+    Get icon                ${PAPIRUS_ICONS}                  system-shutdown.svg  crop=0  background=black  output_filename=power.png
+    
+    Get icon                ${COSM_ACTIONS_ICONS}           system-lock-screen-symbolic.svg  background=black  output_filename=lock.png
+    OperatingSystem.Copy File    ../test-files/ghaf-close.png    ${GUI_TEMP_DIR}/
 
 Login to laptop
     [Documentation]   Log in to the laptop

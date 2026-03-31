@@ -1,0 +1,29 @@
+{
+  "addresses": {
+    "relay_serial_port": "NONE",
+    "Lenovo-X1": {
+      "serial_port": "NONE",
+      "device_ip_address": "192.168.128.102",
+      "socket_ip_address": "NONE",
+      "plug_type": "NONE",
+      "threads": "20",
+      "switch_bot": "something"
+    },
+    "Orin-NX": {
+      "serial_port": "/dev/ttyACM0",
+      "device_ip_address": "172.18.8.72",
+      "socket_ip_address": "127.0.0.1",
+      "plug_type": "TAPOP100",
+      "threads": "8",
+      "switch_bot": "something"
+    },
+    "Orin-AGX": {
+      "serial_port": "/dev/ttyACM1",
+      "device_ip_address": "172.18.8.35",
+      "socket_ip_address": "NONE",
+      "relay_number": "1",
+      "threads": "12",
+      "switch_bot": "something"
+    }
+  }
+}

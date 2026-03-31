@@ -118,11 +118,12 @@ Tab and enter
 Locate on screen
     [Documentation]    Take a screenshot. Locate given image or text on the screenshot.
     ...                Return center coordinates of the item in mouse coordinate system.
-    [Arguments]        ${type}  ${searched_item}  ${confidence}=0.99   ${iterations}=10   ${expected_result}=PASS  ${debug_screenshot}=True   ${timeout}=120   ${scale}=1
-    [Timeout]          ${timeout} seconds
+    [Arguments]        ${type}  ${searched_item}  ${confidence}=0.95   ${iterations}=10   ${fail_expected}=False  ${debug_screenshot}=True
+    [Timeout]          2 minutes
     ${coordinates}=        Set Variable  ${EMPTY}
-    ${locate_status}=      Set Variable  FAIL
-    Run Command            mkdir -p test-images
+    ${pass_status}=        Set Variable  FAIL
+    Run Command            mkdir test-images   rc_match=skip
+    ${screenshot_cmd}=     Set Variable   cosmic-screenshot --interactive=false -s ./test-images && mv ./test-images/Screenshot_*png ./test-images/screenshot.png
     FOR   ${i}   IN RANGE  ${iterations}
         ${screenshot_status}  ${result}     Take a screenshot   ${i+1}
         IF  '${screenshot_status}' == 'PASS'

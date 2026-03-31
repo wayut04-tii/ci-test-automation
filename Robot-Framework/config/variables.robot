@@ -76,6 +76,9 @@ Set Variables
     Set Global Variable  ${PERF_LOW_LIMIT}     1
     Set Global Variable  ${NET-VM_GHAF_SSH}    None
 
+    Set Global Variable  ${DOCKER_VM_PROV}     coolLaptop
+    Set Global Variable  ${PROV_IP_ADDRESS}    192.168.128.15
+    
     # Ghaf firewall rules allow max 60 pings per minute
     Set Global Variable  ${PING_SPACING}   1
 
